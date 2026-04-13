@@ -15,7 +15,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class Main {
-    public static void main(String[] args) throws MqttException {
+    public static void main(String[] args) {
         Dotenv env = Dotenv.load();
 
         String broker = env.get("MQTT_BROKER", "tcp://localhost:1883");
