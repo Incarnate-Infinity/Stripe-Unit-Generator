@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.UUID;
 
-public class randomFactory {
+public class RandomFactory {
     private static final List<String> TYPES = List.of(
             "Meteorology", "Oil/Gas", "Motor racing", "Transportation", "Agriculture",
             "Water management", "Space science", "Rocketry", "Energy monitoring", "Healthcare"
@@ -25,7 +25,7 @@ public class randomFactory {
                 + "-" + random.nextInt(1000);
     }
 
-    public randomFactory(String stackName) {
+    public RandomFactory(String stackName) {
         this.stackName = stackName;
     }
 
