@@ -21,30 +21,35 @@ public class Main {
         String broker = env.get("MQTT_BROKER", "tcp://localhost:1883");
         String topic = env.get("MQTT_TOPIC", "jenkins/stripeunits");
 
-        MqttClient client = new MqttClient(broker, "generator");
-        client.connect();
+        try(MqttClient client = new MqttClient(broker, "generator")){
+            client.connect();
 
-        RandomFactory stripeGenerator = new RandomFactory("Jenkins");
+            RandomFactory stripeGenerator = new RandomFactory("Jenkins");
 
-        ObjectMapper mapper = JsonMapper.builder().findAndAddModules().build();
+            ObjectMapper mapper = JsonMapper.builder().findAndAddModules().build();
 
-        ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+            ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 
-        scheduler.scheduleAtFixedRate(() -> {
-            try {
-                StripeUnit stripeUnit = stripeGenerator.generate();
+            scheduler.scheduleAtFixedRate(() -> {
+                try {
+                    StripeUnit stripeUnit = stripeGenerator.generate();
 
-                String output = mapper.writeValueAsString(stripeUnit);
+                    String output = mapper.writeValueAsString(stripeUnit);
 
-                MqttMessage message = new MqttMessage(output.getBytes());
-                message.setQos(1);
+                    MqttMessage message = new MqttMessage(output.getBytes());
+                    message.setQos(1);
 
-                System.out.println(output);
+                    System.out.println(output);
 
-                client.publish(topic, message);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }, 0, 1, TimeUnit.SECONDS);
+                    client.publish(topic, message);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }, 0, 1, TimeUnit.SECONDS);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+
     }
 }
